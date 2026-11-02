@@ -67,7 +67,7 @@ close the window, run again.
 
 | | |
 | --- | --- |
-| [Inkscape](https://inkscape.org) | draws SVG icons; set the page to 24 × 24 to match Barry's grid |
+| [Inkscape](https://inkscape.org) | draws SVG icons; set the page to 24 × 24 to match Barry's grid, and draw in white (`#ffffff`) only |
 | [Tabler Icons](https://tabler.io/icons) | 5,000+ line icons, MIT licensed, in Barry's style |
 | [Penpot](https://penpot.app) or [Figma](https://figma.com) | design screens and export icons |
 | [GIMP](https://www.gimp.org), [Krita](https://krita.org) | pictures and textures |

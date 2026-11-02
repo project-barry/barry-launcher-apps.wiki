@@ -28,7 +28,7 @@ same way it runs its own Discord tile.
 ## The WhatsApp app, line by line
 
 [`apps/whatsapp`](https://github.com/project-barry/barry-launcher-apps/tree/main/apps/whatsapp)
-is two files, `barry-app.json` and `icon.svg`:
+is two files, `barry-app.json` and `icon-symbolic.svg`:
 
 ```json
 {
@@ -40,7 +40,7 @@ is two files, `barry-app.json` and `icon.svg`:
   "url": "https://web.whatsapp.com/",
   "zoom": 1.25,
   "allow": ["microphone"],
-  "icon": "icon.svg",
+  "icon": "icon-symbolic.svg",
   "description": "WhatsApp Web on the bottom screen, in a Firefox window of its own. Not made by WhatsApp or Meta.",
   "author": "Project Barry",
   "homepage": "https://github.com/project-barry/barry-launcher-apps"
@@ -64,7 +64,8 @@ prompt), and notifications are off.
 2. In `barry-app.json`, change **`id`** (yours: `io.github.yourname.something`),
    **`name`**, **`url`** and **`description`**. Remove `allow` unless the
    site needs the microphone or camera.
-3. **Draw an icon** (see [Design guidelines](Design-Guidelines)).
+3. **Draw an icon**: one-color white line art named `icon-symbolic.svg`
+   (see [Design guidelines](Design-Guidelines#icons)).
    [Tabler Icons](https://tabler.io/icons) has outlines of many brands' logos
    (MIT licensed); WhatsApp's comes from there.
 4. **Try the zoom** on your computer:

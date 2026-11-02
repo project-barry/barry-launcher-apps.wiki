@@ -96,9 +96,16 @@ removed.
 - **Size:** your root item fills the screen. On the Thor that's 1240 × 1080
   (landscape). Use `anchors` and `barry.scale` rather than fixed positions
   so other screens work.
-- **Touch** is the input. Use `TapHandler`, `DragHandler`, `PinchHandler`
-  or `MultiPointTouchArea`. The Thor's sticks and buttons stay with Steam
-  and the game on the top screen.
+- **Touch** is the input. Use `TapHandler` for taps. The Thor's sticks and
+  buttons stay with Steam and the game on the top screen.
+- **Scrolling, panning and zooming** are Barry Launcher's: put a
+  `Flickable`, `ListView` or `GridView` in a `TouchScroll`, and draw a map
+  or a picture under a `PanZoomArea` (both from `import Barry.Input`).
+  Never give them a drag, pinch or fling of your own (`PinchHandler`, a
+  draggable `Flickable`, velocity math): then your app scrolls exactly like
+  Barry Launcher, and every touch fix in Barry Launcher reaches it.
+  `barry-app check` warns when it finds one. See [Scrolling and
+  zooming](#scrolling-and-zooming).
 - **The bottom edge** belongs to Barry Launcher: a swipe up from the bottom
   45 pixels goes home. Keep swipes away from it.
 - **Typing:** Barry Launcher's on-screen keyboard follows text focus over
@@ -116,6 +123,7 @@ Everything that Qt 6.8 on SteamOS has; the most useful:
 | Module | For |
 | --- | --- |
 | `QtQuick` | items, text, images, animation, touch handlers |
+| `Barry.Input` | Barry Launcher's scrolling (`TouchScroll`) and pan and zoom (`PanZoomArea`) |
 | `QtQuick.Controls` | buttons, sliders, lists, text fields (styles: Basic, Fusion, Material, Universal) |
 | `QtQuick.Layouts` | rows, columns and grids that share space |
 | `QtQuick.Shapes` | lines and curves, SVG paths |
@@ -130,6 +138,52 @@ These come with SteamOS (its KDE desktop needs them). Other distributions
 running the portable Barry Launcher may have fewer: say in your README what
 your app needs.
 
-**Not supported:** native (C++) QML plugins, other programs, and other
-languages. An app is QML and JavaScript, plus its images, sounds and fonts,
+**Not supported:** native (C++) QML plugins of your own (`Barry.Input`
+comes with Barry Launcher), other programs, and other languages. An app is QML and JavaScript, plus its images, sounds and fonts,
 and, when it really needs one, a [Python service](Services).
+
+## Scrolling and zooming
+
+Barry Launcher's own touch rules (`Barry.Input`) scroll, pan and zoom every
+app, so a drag, a throw and a pinch feel the same everywhere. Your app only
+draws.
+
+A list: put its `Flickable` (or `ListView`, `GridView`) in a `TouchScroll`.
+The Flickable keeps its look and its `contentY`; TouchScroll does the
+scrolling, and taps on what is inside still work.
+
+```qml
+import QtQuick
+import Barry.Input
+
+TouchScroll {
+    anchors.fill: parent
+    Flickable {
+        anchors.fill: parent
+        contentHeight: column.height
+        clip: true
+        Column { id: column; width: parent.width /* ... */ }
+    }
+}
+```
+
+A map or a picture: a `PanZoomArea` keeps the view (`centerX`, `centerY`,
+`zoom`); draw your content at `(x - centerX) * zoom + width / 2` (and the
+same for y). It reports `tapped(x, y)`, `longPressed(x, y)` and, with
+`doubleTapZoom: true`, double taps; `zoomBy(1.25)` is a zoom button's step.
+
+```qml
+PanZoomArea {
+    id: view
+    anchors.fill: parent
+    minZoom: 0.5; maxZoom: 4
+    onTapped: (x, y) => console.log("tapped", view.mapToContent(x, y))
+}
+```
+
+No `PinchHandler`, no `DragHandler` that scrolls, no friction or velocity of
+your own: if a touch feels wrong, it is fixed in Barry Launcher, for every
+app. `barry-app check` warns about a `PinchHandler` or `PinchArea`, and a
+`Flickable`, `ListView` or `GridView` that is not in a `TouchScroll` and
+does not set `interactive: false`. Barry Simulator does not have
+`Barry.Input` yet: try these on the device.

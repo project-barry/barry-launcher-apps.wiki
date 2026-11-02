@@ -6,7 +6,7 @@
 myapp/
 ├── barry-app.json     required: the manifest
 ├── main.qml           required: the app ("main" in the manifest)
-├── icon.svg           recommended: the tile's icon ("icon")
+├── icon-symbolic.svg  recommended: the tile's icon ("icon")
 └── ...                anything else the app uses: more QML, images, sounds, fonts
 ```
 
@@ -22,7 +22,7 @@ by relative paths (`"images/logo.png"`, `import "parts"`).
   "name": "Dice",
   "version": "1.0.0",
   "main": "main.qml",
-  "icon": "icon.svg",
+  "icon": "icon-symbolic.svg",
   "description": "Roll up to six dice (d4 to d20) with a tap.",
   "author": "Project Barry",
   "homepage": "https://github.com/project-barry/barry-launcher-apps"
@@ -41,7 +41,7 @@ by relative paths (`"images/logo.png"`, `import "parts"`).
 | `zoom` | optional, web | How big the site is drawn, 0.5 to 4 (default 1.25). |
 | `allow` | optional, web | `["microphone"]`, `["camera"]` or both: what the site may use without asking. |
 | `service` | optional, QML | A `.py` file inside the folder: a Python helper that runs while the app is open ([Services](Services)). |
-| `icon` | optional | A `.svg` or `.png` inside the folder, square. Without one, the tile shows a plain app icon (*My First App* below). |
+| `icon` | optional | A square `.svg` inside the folder: one-color white (`#ffffff`) line art on transparent, named `*-symbolic.svg`, so Barry Launcher tints it with the skin's theme color (see [Design guidelines](Design-Guidelines#icons)). A full-color icon, a `.png` or another name still installs, with a warning, and does not follow the theme. Without one, the tile shows a plain app icon (*My First App* below). |
 | `description`, `author`, `homepage` | optional | Text about the app. Barry Launcher keeps them for a future app list or store. |
 
 ![Home screen tiles: Barry Launcher's apps, Dice with its own icon, and My First App with the plain icon](https://raw.githubusercontent.com/project-barry/barry-launcher-apps/main/wiki/images/home-with-apps.png)

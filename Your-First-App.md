@@ -48,7 +48,7 @@ The folder has three files:
 myapp/
 ├── barry-app.json   who the app is
 ├── main.qml         the app
-└── icon.svg         its tile's icon
+└── icon-symbolic.svg  its tile's icon: white line art, tinted with the theme
 ```
 
 ## 3. Name it
@@ -62,7 +62,7 @@ Open `myapp/barry-app.json`:
   "name": "Hello",
   "version": "0.1.0",
   "main": "main.qml",
-  "icon": "icon.svg",
+  "icon": "icon-symbolic.svg",
   "description": "My first Barry Launcher app.",
   "author": "Your Name"
 }

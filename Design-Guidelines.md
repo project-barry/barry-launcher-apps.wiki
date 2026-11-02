@@ -41,7 +41,7 @@ Barry Launcher's own palette:
 | Accent (selected, main action) | `#6b2fb3` | ![#6b2fb3](https://placehold.co/24x24/6b2fb3/6b2fb3.png) |
 | Accent, light (outlines, highlights) | `#8a5cf0` | ![#8a5cf0](https://placehold.co/24x24/8a5cf0/8a5cf0.png) |
 | Text | `#eef0f4` | ![#eef0f4](https://placehold.co/24x24/eef0f4/eef0f4.png) |
-| Icons, figures | `#cfe0ff` | ![#cfe0ff](https://placehold.co/24x24/cfe0ff/cfe0ff.png) |
+| Figures in your app | `#cfe0ff` | ![#cfe0ff](https://placehold.co/24x24/cfe0ff/cfe0ff.png) |
 
 Secondary text is the text colour at 50–75 % opacity.
 
@@ -66,6 +66,10 @@ Text { font.family: display.name }
 - **Keep away from the bottom edge** for swipes: a swipe up from the bottom
   45 pixels goes home.
 - **Long-press and drag** are fine; explain them on screen the first time.
+- **Scroll, pan and zoom with Barry Launcher's touch rules:** lists in a
+  `TouchScroll`, maps and pictures under a `PanZoomArea` (`import
+  Barry.Input`), never a drag or pinch of your own. See [Scrolling and
+  zooming](The-barry-Object#scrolling-and-zooming).
 
 ## Motion
 
@@ -76,14 +80,20 @@ Text { font.family: display.name }
 
 ## Icons
 
-- **Square**, SVG (best) or PNG (256 × 256 or bigger).
-- Barry Launcher's icons are **line art**: light lines (`#cfe0ff`) about
-  1.4 units wide on a 24-unit grid, round caps, no background (the tile
-  draws it). [Tabler Icons](https://tabler.io/icons) (MIT) are in that
-  style and make good starting points; Barry's own Firefox, Discord and
-  Signal outlines come from it.
-- A full-colour icon is fine too: keep its own background inside the
-  shape, since the tile is dark grey.
+- **Square**, SVG, named **`icon-symbolic.svg`** (any `*-symbolic.svg`
+  name works).
+- **One color, white (`#ffffff`) line art on transparent**, about 1.4
+  units wide on a 24-unit grid, round caps, **no background** (the tile
+  is the background). Barry Launcher tints the white to the skin's theme
+  color, so your icon matches every theme like the built-in ones.
+  Opacity on parts of the drawing is fine; a second color, a gradient or
+  a picture is not.
+- [Tabler Icons](https://tabler.io/icons) (MIT) are in that style and make
+  good starting points; Barry's own Firefox, Discord and Signal outlines
+  come from it.
+- A full-color icon or a name without `-symbolic` still installs, but
+  `barry-app check` warns: Barry Launcher shows it as it is, and it will
+  not follow the theme.
 
 ## Copy
 

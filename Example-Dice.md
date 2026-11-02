@@ -24,7 +24,7 @@ apps/dice/
 ├── barry-app.json   id io.github.project-barry.dice, name "Dice"
 ├── main.qml         the screen: header, die choices, the dice, Roll
 ├── Die.qml          one die: its face and its roll animation
-└── icon.svg         two dice, in the line style of Barry's own icons
+└── icon-symbolic.svg  two dice, white line art that takes the theme's color
 ```
 
 A QML file whose name starts with a capital letter is a **component**:
